@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=AppImage Installer
+Comment=Install AppImages as native Linux applications
+Exec=appimage-installer
+Icon=application-x-executable
+Terminal=false
+Categories=Utility;System;
+StartupNotify=true

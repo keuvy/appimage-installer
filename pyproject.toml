@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "appimage-installer"
+version = "0.1.0"
+description = "Install and manage AppImages as native Linux desktop apps"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "keuvy" }]
+dependencies = ["PyGObject"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+appimage-installer = "appimage_installer.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
