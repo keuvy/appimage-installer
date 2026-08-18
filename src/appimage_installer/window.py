@@ -4,7 +4,7 @@ from pathlib import Path
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from appimage_installer import APP_NAME, __version__
+from appimage_installer import APP_ID, APP_NAME, __version__
 from appimage_installer.async_jobs import run_async
 from appimage_installer.core.elf import AppImageError
 from appimage_installer.core.extract import InspectedAppImage, inspect_appimage
@@ -20,6 +20,7 @@ from appimage_installer.core.install import (
 from appimage_installer.core.sandbox import SandboxOptions
 from appimage_installer.core.updates import check_for_update, download_file
 from appimage_installer.install_dialog import InstallDialog
+from appimage_installer.host import spawn_host
 from appimage_installer.paths import applications_dir
 from appimage_installer.widgets import icon_image
 
@@ -366,6 +367,9 @@ class MainWindow(Adw.ApplicationWindow):
             self._on_error,
         )
 
+    def open_appimage(self, path: Path) -> None:
+        self._inspect_path(path)
+
     def _on_inspected(self, inspected: InspectedAppImage) -> None:
         self._busy = False
         dialog = InstallDialog(inspected, self._do_install)
@@ -391,10 +395,10 @@ class MainWindow(Adw.ApplicationWindow):
         if self._selected is None:
             return
         try:
-            info = Gio.DesktopAppInfo.new_from_filename(str(self._selected.desktop_path))
-            if info is None:
-                raise AppImageError("Could not read desktop entry")
-            info.launch([], None)
+            target = self._selected.exec_path
+            if not target.exists():
+                raise AppImageError("Installed AppImage is missing")
+            spawn_host([str(target)])
         except Exception as exc:  # noqa: BLE001
             self._on_error(exc)
 
@@ -495,9 +499,12 @@ class MainWindow(Adw.ApplicationWindow):
     def _about(self, *_args) -> None:
         dialog = Adw.AboutDialog(
             application_name=APP_NAME,
+            application_id=APP_ID,
+            application_icon=APP_ID,
             version=__version__,
             developer_name="keuvy",
             comments="Install AppImages as native Linux applications, with categories, updates, and optional sandboxing.",
+            website="https://github.com/keuvy/appimage-installer",
         )
         dialog.present(self)
 

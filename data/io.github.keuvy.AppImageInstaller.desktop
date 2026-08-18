@@ -2,8 +2,10 @@
 Type=Application
 Name=AppImage Installer
 Comment=Install AppImages as native Linux applications
-Exec=appimage-installer
-Icon=application-x-executable
+Exec=appimage-installer %F
+Icon=io.github.keuvy.AppImageInstaller
 Terminal=false
 Categories=Utility;System;
 StartupNotify=true
+StartupWMClass=io.github.keuvy.AppImageInstaller
+MimeType=application/vnd.appimage;application/x-iso9660-appimage;

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.keuvy.AppImageInstaller</id>
+  <name>AppImage Installer</name>
+  <summary>Install AppImages as native Linux applications</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.keuvy">
+    <name>keuvy</name>
+  </developer>
+  <description>
+    <p>
+      AppImage Installer turns downloaded AppImage files into menu entries with
+      icons, categories, and optional sandboxing.
+    </p>
+    <p>It can:</p>
+    <ul>
+      <li>Open or drag-and-drop an AppImage</li>
+      <li>Read the bundled name, icon, comment, version, and categories without launching the file</li>
+      <li>Install into ~/Applications with a desktop entry and icon</li>
+      <li>List, search, recategorize, launch, and uninstall managed apps</li>
+      <li>Check GitHub/zsync update information embedded in the AppImage</li>
+      <li>Optionally wrap launches with bubblewrap</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.keuvy.AppImageInstaller.desktop</launchable>
+  <url type="homepage">https://github.com/keuvy/appimage-installer</url>
+  <url type="bugtracker">https://github.com/keuvy/appimage-installer/issues</url>
+  <url type="vcs-browser">https://github.com/keuvy/appimage-installer</url>
+  <provides>
+    <binary>appimage-installer</binary>
+  </provides>
+  <recommends>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </recommends>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-08-17">
+      <description>
+        <p>Initial release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

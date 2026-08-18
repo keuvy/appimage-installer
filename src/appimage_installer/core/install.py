@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import re
 import shutil
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from appimage_installer import DESKTOP_ID_KEY, DESKTOP_MARK
 from appimage_installer import paths
+from appimage_installer.host import run_host
 from appimage_installer.core.desktop import (
     DesktopEntry,
     identity_aliases,
@@ -262,11 +262,18 @@ def _remove_replaced(previous: InstalledApp, keep: set[Path | None]) -> None:
 
 
 def _refresh_icon_cache() -> None:
-    cache_dir = paths.icons_root()
+    run_host(
+        ["update-desktop-database", str(paths.desktop_dir())],
+        check=False,
+        capture_output=True,
+    )
     for command in ("gtk4-update-icon-cache", "gtk-update-icon-cache"):
-        binary = shutil.which(command)
-        if binary:
-            subprocess.run([binary, "-f", "-t", str(cache_dir)], check=False, capture_output=True)
+        result = run_host(
+            [command, "-f", "-t", str(paths.icons_root())],
+            check=False,
+            capture_output=True,
+        )
+        if result.returncode == 0:
             return
 
 

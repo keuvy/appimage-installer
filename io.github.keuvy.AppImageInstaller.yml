@@ -1,0 +1,58 @@
+id: io.github.keuvy.AppImageInstaller
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+command: appimage-installer
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=home
+  - --filesystem=/tmp
+  - --talk-name=org.freedesktop.Flatpak
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /man
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+  - /share/pkgconfig
+  - "*.la"
+  - "*.a"
+modules:
+  - name: 7zip
+    buildsystem: simple
+    build-commands:
+      - tar -xf 7z/7z.tar.xz -C 7z
+      - install -Dm755 7z/7zz ${FLATPAK_DEST}/bin/7zz
+    sources:
+      - type: file
+        url: https://github.com/ip7z/7zip/releases/download/26.00/7z2600-linux-x64.tar.xz
+        sha256: c74dc4a48492cde43f5fec10d53fb2a66f520e4a62a69d630c44cb22c477edc6
+        dest: 7z
+        dest-filename: 7z.tar.xz
+        only-arches:
+          - x86_64
+      - type: file
+        url: https://github.com/ip7z/7zip/releases/download/26.00/7z2600-linux-arm64.tar.xz
+        sha256: aa8f3d0a19af9674d3af0ec788b4e261501071e626cd75ad149f1c2c176cc87d
+        dest: 7z
+        dest-filename: 7z.tar.xz
+        only-arches:
+          - aarch64
+  - name: appimage-installer
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --prefix=${FLATPAK_DEST} --no-deps --no-build-isolation .
+      - install -Dm644 data/io.github.keuvy.AppImageInstaller.desktop
+          ${FLATPAK_DEST}/share/applications/io.github.keuvy.AppImageInstaller.desktop
+      - install -Dm644 data/io.github.keuvy.AppImageInstaller.metainfo.xml
+          ${FLATPAK_DEST}/share/metainfo/io.github.keuvy.AppImageInstaller.metainfo.xml
+      - install -Dm644 data/icons/hicolor/scalable/apps/io.github.keuvy.AppImageInstaller.svg
+          ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/io.github.keuvy.AppImageInstaller.svg
+    sources:
+      - type: dir
+        path: .

@@ -5,6 +5,9 @@ __pycache__/
 venv/
 dist/
 build/
+build-dir/
+.flatpak-builder/
+*.flatpak
 .pytest_cache/
 .mypy_cache/
 *.AppImage

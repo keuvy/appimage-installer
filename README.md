@@ -40,6 +40,18 @@ appimage-installer
 PYTHONPATH=src python3 -m unittest discover -s tests
 ```
 
+## Flatpak
+
+```bash
+sudo dnf install flatpak-builder
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub org.gnome.Platform//50 org.gnome.Sdk//50
+flatpak-builder --user --install --force-clean build-dir io.github.keuvy.AppImageInstaller.yml
+flatpak run io.github.keuvy.AppImageInstaller
+```
+
+The package writes into the real home directory (`~/Applications` and `~/.local/share`) and launches installed AppImages on the host via `flatpak-spawn`.
+
 ## What install does
 
 User-local only (no root):
